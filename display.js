@@ -1,10 +1,10 @@
 const socket=io();const $=id=>document.getElementById(id);const canvas=$("wheel"),ctx=canvas.getContext("2d");let state={names:[],history:[],winner:null,locked:false,spinning:false},rotation=0,animating=false;
 let audioCtx=null,soundEnabled=false,tickTimer=null;
 function tone(freq,duration,type="sine",volume=.08,delay=0){if(!audioCtx||!soundEnabled)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+delay;o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+duration+.02)}
-function startSpinSound(){if(!soundEnabled)return;stopSpinSound();let beat=0;tickTimer=setInterval(()=>{tone(beat%3===0?1050:760,.045,"square",.035);beat++},145)}
+function startSpinSound(){if(!soundEnabled)return;stopSpinSound();let beat=0;tickTimer=setInterval(()=>{tone(beat%3===0?1100:720,.07,"square",.09);beat++},180)}
 function stopSpinSound(){if(tickTimer){clearInterval(tickTimer);tickTimer=null}}
-function winnerSound(){stopSpinSound();tone(523,.24,"sine",.12);tone(659,.24,"sine",.12,.16);tone(784,.32,"sine",.14,.32);tone(1047,.55,"sine",.16,.52)}
-$("soundToggle").onclick=async()=>{try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")await audioCtx.resume();soundEnabled=!soundEnabled;$("soundToggle").textContent=soundEnabled?"ปิดเสียงเอฟเฟกต์":"เปิดเสียงเอฟเฟกต์";if(soundEnabled)tone(880,.12,"sine",.08)}catch(e){$("soundToggle").textContent="อุปกรณ์ไม่รองรับเสียง"}};
+function winnerSound(){stopSpinSound();if(!soundEnabled)return;tone(523,.32,"triangle",.22);tone(659,.32,"triangle",.22,.2);tone(784,.38,"triangle",.24,.42);tone(1047,.75,"triangle",.26,.68)}
+$("soundToggle").onclick=async()=>{try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")await audioCtx.resume();soundEnabled=!soundEnabled;$("soundToggle").textContent=soundEnabled?"🔊 เปิดเสียงแล้ว (แตะเพื่อปิด)":"🔇 เปิดเสียงเอฟเฟกต์";if(soundEnabled){tone(660,.22,"triangle",.24);tone(880,.3,"triangle",.24,.24)}}catch(e){$("soundToggle").textContent="อุปกรณ์ไม่รองรับเสียง"}};
 
 function status(t,ok=false){$("connection").textContent=t;$("connection").classList.toggle("online",ok)}
 function join(){status("กำลังเชื่อมต่อ…");const room=new URLSearchParams(location.search).get("room")||"CLASSROOM";socket.emit("join",{room,role:"display"},res=>{if(!res.ok){status("เชื่อมต่อไม่ได้");return}state=res.state;status("ออนไลน์ · "+state.id,true);$("displayNames").value=state.names.join("\n");render()})}
