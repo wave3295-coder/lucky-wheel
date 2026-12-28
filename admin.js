@@ -7,7 +7,7 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 $("saveNames").onclick=()=>socket.emit("updateNames",$("names").value.split(/\r?\n/));
 $("shuffle").onclick=()=>{const a=$("names").value.split(/\r?\n/).filter(x=>x.trim());for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}$("names").value=a.join("\n");socket.emit("updateNames",a)};
 $("spin").onclick=()=>socket.emit("spin");
-$("removeWinner").onclick=()=>{if(state?.winner&&confirm("ลบชื่อ "+state.winner+" ออกจากวงล้อใช่หรือไม่?"))socket.emit("removeWinner")};
+$("removeWinner").onclick=()=>{if(state?.winner&&confirm("ลบชื่อผู้ที่สุ่มได้ "+state.winner+" ออกจากรายชื่อบนวงล้อใช่หรือไม่?"))socket.emit("removeWinner")};
 $("lock").onclick=()=>{if(!$("lockName").value){$("message").textContent="กรุณาเลือกชื่อก่อนล็อกผล";return}socket.emit("lockWinner",$("lockName").value)};
 $("unlock").onclick=()=>socket.emit("unlockWinner");
 $("clear").onclick=()=>{if(confirm("ล้างประวัติผลการหมุน?"))socket.emit("clearHistory")};
