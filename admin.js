@@ -10,5 +10,5 @@ $("spin").onclick=()=>socket.emit("spin");
 $("removeWinner").onclick=()=>{if(state?.winner&&confirm("ลบชื่อผู้ที่สุ่มได้ "+state.winner+" ออกจากรายชื่อบนวงล้อใช่หรือไม่?"))socket.emit("removeWinner")};
 $("lock").onclick=()=>{if(!$("lockName").value){$("message").textContent="กรุณาเลือกชื่อก่อนล็อกผล";return}socket.emit("lockWinner",$("lockName").value)};
 $("unlock").onclick=()=>socket.emit("unlockWinner");
-$("clear").onclick=()=>{if(confirm("ล้างประวัติผลการหมุน?"))socket.emit("clearHistory")};
+
 if(new URLSearchParams(location.search).has("room"))$("room").value=new URLSearchParams(location.search).get("room");
