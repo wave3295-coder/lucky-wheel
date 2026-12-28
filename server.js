@@ -11,10 +11,14 @@ const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = process.env.ADMIN_PIN || "246810";
 const rooms = new Map();
 
-app.use(express.static(path.join(__dirname, "public")));
+// Serve only the public-facing files stored at the repository root.
+app.get("/", (_req, res) => res.sendFile(path.join(__dirname, "index.html")));
+app.get("/admin", (_req, res) => res.sendFile(path.join(__dirname, "admin.html")));
+app.get("/display", (_req, res) => res.sendFile(path.join(__dirname, "display.html")));
+app.get("/style.css", (_req, res) => res.sendFile(path.join(__dirname, "style.css")));
+app.get("/admin.js", (_req, res) => res.sendFile(path.join(__dirname, "admin.js")));
+app.get("/display.js", (_req, res) => res.sendFile(path.join(__dirname, "display.js")));
 app.get("/health", (_req, res) => res.json({ ok: true, service: "remote-lucky-wheel" }));
-app.get("/admin", (_req, res) => res.sendFile(path.join(__dirname, "public", "admin.html")));
-app.get("/display", (_req, res) => res.sendFile(path.join(__dirname, "public", "display.html")));
 
 function cleanRoom(value) {
   return String(value || "CLASSROOM").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24) || "CLASSROOM";
